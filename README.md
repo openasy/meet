@@ -139,6 +139,8 @@ through your identity provider with `OPENASY_OIDC_DEFAULT_ROLE=user`, or invited
 | `MEET_CONFIG` | `/config/meet.yaml` | The settings file |
 | `MEET_LIVEKIT_SECRET` | | LiveKit's API secret, or a file at `MEET_LIVEKIT_SECRET_FILE` (`/run/secrets/livekit-secret`) |
 | `OPENASY_PRODUCTS` | | The install's other OpenAsy products, for the product switcher |
+| `OPENASY_BACKUP_DIR` | `backups/` next to the database | Where the encrypted copies of the database go, one a day and one before each upgrade. Better on another disk; [how to restore one](https://github.com/openasy/auth#backups) |
+| `OPENASY_BACKUP_KEEP` | `7,4,12` | How many daily, weekly and monthly copies to keep, or `off` |
 | `MEET_SECRETS_KEY_FILE` | `/run/secrets/openasy-kek` | 32-byte key-encryption key (ADR 0021) |
 | `MEET_DB` | `/data/meet.db` | SQLite file (WAL), on the `/data` volume |
 | `MEET_METRICS_PORT` | | Serve `/metrics` on this port only (ADR 0026) |

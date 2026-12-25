@@ -13,9 +13,34 @@ import {
   useThemePreference,
   type ProductId,
 } from "@openasy/ui";
-import { AccountSettings, AuthGate, MembersSettings, SignInSettings, TokensSettings, useAccountMenu, useAuth, useInstallBrand } from "@openasy/auth/react";
+import {
+  AccountSettings,
+  AuditLog,
+  AuthGate,
+  BackupsSettings,
+  MembersSettings,
+  SignInSettings,
+  TokensSettings,
+  useAccountMenu,
+  useAuth,
+  useInstallBrand,
+} from "@openasy/auth/react";
 import colophon from "virtual:openasy-colophon";
-import { CalendarDays, CircleDot, KeyRound, LogIn, LogOut, Plug, Server as ServerIcon, Settings as SettingsIcon, UserRound, Users, Video } from "lucide-react";
+import {
+  CalendarDays,
+  CircleDot,
+  DatabaseBackup,
+  KeyRound,
+  LogIn,
+  LogOut,
+  Plug,
+  ScrollText,
+  Server as ServerIcon,
+  Settings as SettingsIcon,
+  UserRound,
+  Users,
+  Video,
+} from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Me, MeetingList, ProductLink, Settings } from "./api.ts";
 import { CallView, type ActiveCall } from "./Call.tsx";
@@ -44,7 +69,7 @@ export interface Ctx {
 }
 
 /** Account, Members, Sign-in and API tokens: the screens come from @openasy/auth. */
-function AuthSettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" }) {
+function AuthSettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" | "audit-log" | "backups" }) {
   const t = useT();
   const { signOut, can } = useAuth();
   if (page !== "account" && !can("admin")) return <EmptyState title={t("auth.adminsOnly")}>{t("auth.askAnAdmin")}</EmptyState>;
@@ -61,7 +86,19 @@ function AuthSettingsPage({ page }: { page: "account" | "members" | "signin" | "
           )
         }
       />
-      {page === "account" ? <AccountSettings /> : page === "members" ? <MembersSettings /> : page === "signin" ? <SignInSettings /> : <TokensSettings />}
+      {page === "account" ? (
+        <AccountSettings />
+      ) : page === "members" ? (
+        <MembersSettings />
+      ) : page === "signin" ? (
+        <SignInSettings />
+      ) : page === "tokens" ? (
+        <TokensSettings />
+      ) : page === "audit-log" ? (
+        <AuditLog />
+      ) : (
+        <BackupsSettings />
+      )}
     </>
   );
 }
@@ -133,6 +170,8 @@ function Product() {
           { id: "members", label: msg("nav.members"), icon: Users },
           { id: "signin", label: msg("nav.signIn"), icon: LogIn },
           { id: "tokens", label: msg("nav.apiTokens"), icon: KeyRound },
+          { id: "audit-log", label: msg("nav.auditLog"), icon: ScrollText },
+          { id: "backups", label: msg("nav.backups"), icon: DatabaseBackup },
         ]
       : []),
     { id: "account", label: msg("nav.account"), icon: UserRound },
@@ -172,7 +211,12 @@ function Product() {
           <CallView key={`${active.id}:${active.access.token.slice(-12)}`} {...ctx} active={active} onLeft={() => setActive({ ...active, left: true })} />
         </div>
       )}
-      {route.page === "account" || route.page === "members" || route.page === "signin" || route.page === "tokens" ? (
+      {route.page === "account" ||
+      route.page === "members" ||
+      route.page === "signin" ||
+      route.page === "tokens" ||
+      route.page === "audit-log" ||
+      route.page === "backups" ? (
         <AuthSettingsPage page={route.page} />
       ) : IT.includes(route.page as Page) && !it ? (
         <EmptyState title={msg("auth.itOnly")}>{msg("auth.itOnlyDetail")}</EmptyState>

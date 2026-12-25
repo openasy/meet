@@ -13,6 +13,8 @@ export const RESERVED = new Set([
   "members",
   "signin",
   "tokens",
+  "audit-log",
+  "backups",
   "api",
   "assets",
   "join",
@@ -31,7 +33,19 @@ export function codeOf(link: string): string | null {
   return ID.test(last) && !RESERVED.has(last) ? last : null;
 }
 
-export const PAGES = ["meetings", "recordings", "server", "integrations", "settings", "account", "members", "signin", "tokens"] as const;
+export const PAGES = [
+  "meetings",
+  "recordings",
+  "server",
+  "integrations",
+  "settings",
+  "account",
+  "members",
+  "signin",
+  "tokens",
+  "audit-log",
+  "backups",
+] as const;
 export type Page = (typeof PAGES)[number];
 export type Route = { page: Page } | { page: "meeting"; id: string };
 /** The first path segments that are pages of this UI, for followLinks. Any other one is a meeting's link. */

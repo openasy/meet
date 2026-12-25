@@ -12,6 +12,8 @@
     "members": "Üyeler",
     "signIn": "Oturum açma",
     "apiTokens": "API anahtarları",
+    "auditLog": "Denetim kaydı",
+    "backups": "Yedekler",
     "account": "Hesap"
   },
   "roles": {
@@ -45,6 +47,10 @@
     "signinDetail": "Kişilerin nasıl oturum açtığı: parolalar ve OIDC ile kimlik sağlayıcılar. Gönderdikleri gruplar kimin kayıt yapabileceğini belirler.",
     "tokens": "API anahtarları",
     "tokensDetail": "Betikler ve diğer ürünler için anahtarlar; her birinin bir rolü ve bitiş tarihi var. Takvim ve Sohbet toplantı bağlantısı yapmak için düzenleyici rolünde bir anahtar ister.",
+    "audit-log": "Denetim kaydı",
+    "audit-logDetail": "Kim ne yaptı ve ne reddedildi.",
+    "backups": "Yedekler",
+    "backupsDetail": "Bu ürünün veritabanı kopyaları ve geri yükleme.",
     "adminsOnly": "Bunu yalnızca yöneticiler görür",
     "askAnAdmin": "Meet'in bir yöneticisine sorun.",
     "signOut": "Oturumu kapat",

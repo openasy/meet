@@ -12,6 +12,8 @@
     "members": "Mitglieder",
     "signIn": "Anmeldung",
     "apiTokens": "API-Tokens",
+    "auditLog": "Audit-Protokoll",
+    "backups": "Sicherungen",
     "account": "Konto"
   },
   "roles": {
@@ -45,6 +47,10 @@
     "signinDetail": "Wie man sich anmeldet: Passwörter und Identitätsanbieter mit OIDC. Die Gruppen, die sie senden, entscheiden, wer aufzeichnen darf.",
     "tokens": "API-Tokens",
     "tokensDetail": "Tokens für Skripte und andere Produkte, jeweils mit einer Rolle und einem Enddatum. Kalender und Chat brauchen eines mit der Rolle Bearbeiter, um Besprechungslinks anzulegen.",
+    "audit-log": "Audit-Protokoll",
+    "audit-logDetail": "Wer was getan hat und was abgelehnt wurde.",
+    "backups": "Sicherungen",
+    "backupsDetail": "Kopien der Datenbank dieses Produkts und wie man eine wiederherstellt.",
     "adminsOnly": "Nur Admins sehen das",
     "askAnAdmin": "Fragen Sie einen Admin von Meet.",
     "signOut": "Abmelden",

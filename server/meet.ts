@@ -61,6 +61,8 @@ const RESERVED = new Set([
   "members",
   "signin",
   "tokens",
+  "audit-log",
+  "backups",
   "api",
   "assets",
   "join",
