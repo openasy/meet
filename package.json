@@ -1,6 +1,6 @@
 {
   "name": "@openasy/meet",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "OpenAsy Meet: video meetings in the browser with screen sharing, a lobby for guests and recordings only where the file allows them, on LiveKit.",
   "license": "AGPL-3.0-only",

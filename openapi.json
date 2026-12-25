@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "OpenAsy Meet",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Video meetings on LiveKit: meeting links, access tokens for the call, a lobby for guests, recordings by Egress where meet.yaml allows them, and the media server's health. Members (the user role) start, join and record their own meetings; viewers see every meeting and the server; editors' tokens let Calendar and Chat make meetings for someone; admins also stop recordings, delete any, and manage members and tokens.",
     "license": {
       "name": "AGPL-3.0-only",
