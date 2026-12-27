@@ -32,7 +32,7 @@ services:
 
   egress:
     # Only needed when meet.yaml allows recordings.
-    image: livekit/egress:v1.15.0
+    image: livekit/egress:v1.16.0
     restart: unless-stopped
     # After meet, so the shared folder is the one Meet's image makes, which Egress's own user may write to.
     depends_on: [livekit, redis, meet]
