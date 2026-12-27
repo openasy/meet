@@ -26,7 +26,7 @@ services:
       - "127.0.0.1:5349:5349" # TURN over TLS, behind your TLS proxy on turn.example.com:443
 
   redis:
-    image: redis:7.4-alpine
+    image: redis:8.12-alpine
     restart: unless-stopped
     command: ["redis-server", "--save", "", "--appendonly", "no"]
 
